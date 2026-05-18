@@ -37,6 +37,13 @@ describe("dashboard", () => {
     expect(wrapper.text()).toContain("可自行设置");
   });
 
+  it("keeps the review queue tall, sticky, and internally scrollable", () => {
+    const wrapper = mount(App);
+    expect(wrapper.find('[data-testid="right-rail"]').classes()).toContain("sticky-rail");
+    expect(wrapper.find('[data-testid="review-queue-card"]').classes()).toContain("review-scroll-card");
+    expect(wrapper.find('[data-testid="review-queue-list"]').classes()).toContain("review-scroll-list");
+  });
+
   it("switches visible student profile", async () => {
     const wrapper = mount(App);
     await wrapper.get('[data-testid="student-select"]').setValue("student-a");
