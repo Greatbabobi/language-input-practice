@@ -1,6 +1,41 @@
+<script setup lang="ts">
+import { ref } from "vue";
+import AppShell from "./components/AppShell.vue";
+import DeepSeekSettingsPanel from "./components/DeepSeekSettingsPanel.vue";
+import { createAppStore } from "./composables/useAppStore";
+import type { TrainingModeId } from "./domain/types";
+import { resetAppState } from "./services/storage";
+import DashboardPage from "./pages/DashboardPage.vue";
+
+const store = createAppStore();
+const currentPage = ref("今日训练");
+const practiceMode = ref<TrainingModeId | "">("");
+const settingsOpen = ref(false);
+
+function startPractice(mode: TrainingModeId) {
+  practiceMode.value = mode;
+}
+
+function resetData() {
+  store.replaceState(resetAppState());
+  currentPage.value = "今日训练";
+  practiceMode.value = "";
+}
+</script>
+
 <template>
-  <main class="app-boot">
-    <h1>IELTS 语料练习</h1>
-    <p>本地 Vue3 前端原型初始化完成。</p>
-  </main>
+  <AppShell
+    :store="store"
+    :current-page="currentPage"
+    @navigate="currentPage = $event"
+    @open-settings="settingsOpen = true"
+    @reset-data="resetData"
+  >
+    <DashboardPage v-if="currentPage === '今日训练'" :store="store" @start-practice="startPractice" />
+    <main v-else class="main-content placeholder-page">
+      <h1>{{ currentPage }}</h1>
+      <p>请选择左侧已开放的页面继续。</p>
+    </main>
+  </AppShell>
+  <DeepSeekSettingsPanel v-if="settingsOpen" :store="store" @close="settingsOpen = false" />
 </template>

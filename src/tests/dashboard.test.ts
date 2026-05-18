@@ -1,0 +1,33 @@
+import { mount } from "@vue/test-utils";
+import { beforeEach } from "vitest";
+import App from "../App.vue";
+
+describe("dashboard", () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it("renders training-first dashboard with four 2x2 entries", () => {
+    const wrapper = mount(App);
+    expect(wrapper.text()).toContain("今日重点");
+    expect(wrapper.text()).toContain("工作 · 工作方式 · 线上办公");
+    expect(wrapper.text()).toContain("语料库复习");
+    expect(wrapper.text()).toContain("中译英输出");
+    expect(wrapper.text()).toContain("改写训练");
+    expect(wrapper.text()).toContain("搭配测试");
+    expect(wrapper.text()).not.toContain("英译中");
+  });
+
+  it("shows right rail review queue and daily goal progress", () => {
+    const wrapper = mount(App);
+    expect(wrapper.text()).toContain("待整理");
+    expect(wrapper.text()).toContain("今日目标");
+    expect(wrapper.text()).toContain("可自行设置");
+  });
+
+  it("switches visible student profile", async () => {
+    const wrapper = mount(App);
+    await wrapper.get('[data-testid="student-select"]').setValue("student-a");
+    expect(wrapper.text()).toContain("当前学生：Student A");
+  });
+});
