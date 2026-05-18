@@ -9,6 +9,7 @@ import DashboardPage from "./pages/DashboardPage.vue";
 import ReviewQueuePage from "./pages/ReviewQueuePage.vue";
 import CorpusLibraryPage from "./pages/CorpusLibraryPage.vue";
 import TopicManagerPage from "./pages/TopicManagerPage.vue";
+import PracticeRecordsPage from "./pages/PracticeRecordsPage.vue";
 import PracticeHubPage from "./pages/practice/PracticeHubPage.vue";
 
 const store = createAppStore();
@@ -41,6 +42,7 @@ function resetData() {
     <ReviewQueuePage v-else-if="currentPage === '待整理'" :store="store" />
     <CorpusLibraryPage v-else-if="currentPage === '我的语料库'" :store="store" />
     <TopicManagerPage v-else-if="currentPage === 'Topic 管理'" :store="store" />
+    <PracticeRecordsPage v-else-if="currentPage === '练习记录'" :store="store" />
     <main v-else class="main-content placeholder-page">
       <h1>{{ currentPage }}</h1>
       <p>请选择左侧已开放的页面继续。</p>
