@@ -282,6 +282,63 @@ button {
   grid-column: span 2;
 }
 
+.page-grid {
+  grid-column: span 2;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.page-header {
+  background: #fff;
+  border: 1px solid #d9dee8;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+}
+
+.editor-card {
+  background: #fff;
+  border: 1px solid #d9dee8;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #687386;
+  font-size: 12px;
+}
+
+.editor-card h2 {
+  font-size: 17px;
+  margin: 10px 0;
+}
+
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+}
+
+.tag-row span {
+  border: 1px solid #cfd6e2;
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 12px;
+  background: #eef1f6;
+}
+
+.tag-row .dashed-tag {
+  background: #fff;
+  border-style: dashed;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;

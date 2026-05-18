@@ -6,6 +6,7 @@ import { createAppStore } from "./composables/useAppStore";
 import type { TrainingModeId } from "./domain/types";
 import { resetAppState } from "./services/storage";
 import DashboardPage from "./pages/DashboardPage.vue";
+import ReviewQueuePage from "./pages/ReviewQueuePage.vue";
 
 const store = createAppStore();
 const currentPage = ref("今日训练");
@@ -32,6 +33,7 @@ function resetData() {
     @reset-data="resetData"
   >
     <DashboardPage v-if="currentPage === '今日训练'" :store="store" @start-practice="startPractice" />
+    <ReviewQueuePage v-else-if="currentPage === '待整理'" :store="store" />
     <main v-else class="main-content placeholder-page">
       <h1>{{ currentPage }}</h1>
       <p>请选择左侧已开放的页面继续。</p>
