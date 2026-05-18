@@ -9,6 +9,7 @@ import DashboardPage from "./pages/DashboardPage.vue";
 import ReviewQueuePage from "./pages/ReviewQueuePage.vue";
 import CorpusLibraryPage from "./pages/CorpusLibraryPage.vue";
 import TopicManagerPage from "./pages/TopicManagerPage.vue";
+import PracticeHubPage from "./pages/practice/PracticeHubPage.vue";
 
 const store = createAppStore();
 const currentPage = ref("今日训练");
@@ -27,7 +28,9 @@ function resetData() {
 </script>
 
 <template>
+  <PracticeHubPage v-if="practiceMode" :store="store" :mode="practiceMode" @back="practiceMode = ''" />
   <AppShell
+    v-else
     :store="store"
     :current-page="currentPage"
     @navigate="currentPage = $event"
