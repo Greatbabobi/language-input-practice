@@ -11,6 +11,10 @@ const emit = defineEmits<{ startPractice: [mode: TrainingModeId] }>();
 
 <template>
   <main class="main-content">
+    <div class="dashboard-title-row" data-testid="dashboard-title-row">
+      <h1>今日训练</h1>
+      <p>根据错题、薄弱 topic 和待复习语料生成</p>
+    </div>
     <DailyFocusCard :weak-topic="store.weakTopic.value" />
     <TrainingEntryGrid @start="emit('startPractice', $event)" />
   </main>

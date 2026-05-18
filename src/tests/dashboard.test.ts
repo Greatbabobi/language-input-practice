@@ -18,6 +18,18 @@ describe("dashboard", () => {
     expect(wrapper.text()).not.toContain("英译中");
   });
 
+  it("matches the preview-style daily focus header and stat grid", () => {
+    const wrapper = mount(App);
+    expect(wrapper.find('[data-testid="dashboard-title-row"]').text()).toContain("今日训练");
+    expect(wrapper.find('[data-testid="dashboard-title-row"]').text()).toContain("根据错题、薄弱 topic 和待复习语料生成");
+    expect(wrapper.find('[data-testid="daily-focus-panel"]').exists()).toBe(true);
+    expect(wrapper.findAll('[data-testid="daily-focus-stat"]')).toHaveLength(4);
+    expect(wrapper.text()).toContain("待复习语料");
+    expect(wrapper.text()).toContain("近 7 天正确率");
+    expect(wrapper.text()).toContain("连续训练天数");
+    expect(wrapper.text()).toContain("薄弱 topic");
+  });
+
   it("shows right rail review queue and daily goal progress", () => {
     const wrapper = mount(App);
     expect(wrapper.text()).toContain("待整理");

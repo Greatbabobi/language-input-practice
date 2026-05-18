@@ -106,6 +106,27 @@ button {
   background: #f4f7fb;
 }
 
+.dashboard-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.dashboard-title-row h1 {
+  margin: 0;
+  color: #172033;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.dashboard-title-row p {
+  margin: 0;
+  color: #5f6b80;
+  font-size: 15px;
+}
+
 .right-rail {
   padding: 18px 16px;
   background: #fbfcfe;
@@ -130,15 +151,26 @@ button {
   color: #6c7484;
 }
 
+.daily-focus-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(280px, .95fr);
+  gap: 24px;
+  background: #fff;
+  border: 1px solid #d3dbe8;
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 18px;
+}
+
 .hero-card {
   background: #eef6f1;
   border: 1px solid #c8e4d0;
   border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 14px;
+  padding: 24px;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
 }
 
 .eyebrow {
@@ -149,8 +181,8 @@ button {
 }
 
 .hero-card h2 {
-  margin: 0 0 8px;
-  font-size: 22px;
+  margin: 0 0 16px;
+  font-size: 28px;
   color: #183326;
 }
 
@@ -162,7 +194,7 @@ button {
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
@@ -186,6 +218,35 @@ button {
   border: 1px solid #c8dacd;
   color: #294534;
   background: #f1f5f3;
+}
+
+.focus-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.focus-stat {
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #d9e0ec;
+  border-radius: 10px;
+  background: #f6f8fb;
+  padding: 20px;
+}
+
+.focus-stat strong {
+  color: #172033;
+  font-size: 30px;
+  line-height: 1;
+  margin-bottom: 22px;
+}
+
+.focus-stat span {
+  color: #5f6b80;
+  font-size: 15px;
 }
 
 .training-grid {
@@ -489,5 +550,27 @@ button {
     grid-column: 2;
     border-left: 0;
     border-top: 1px solid #d9dee8;
+  }
+
+  .daily-focus-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard-title-row {
+    display: block;
+  }
+
+  .dashboard-title-row p {
+    margin-top: 8px;
+  }
+
+  .daily-focus-panel {
+    padding: 16px;
+  }
+
+  .focus-stats-grid {
+    grid-template-columns: 1fr;
   }
 }
