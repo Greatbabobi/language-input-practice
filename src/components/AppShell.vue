@@ -17,7 +17,7 @@ const navItems = ["今日训练", "待整理", "我的语料库", "Topic 管理"
 </script>
 
 <template>
-  <div class="app-shell">
+  <div class="app-shell compact-density">
     <header class="topbar">
       <div class="brand">IELTS 语料练习</div>
       <div class="top-actions">
