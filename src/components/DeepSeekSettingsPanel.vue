@@ -37,7 +37,7 @@ function updateModel(value: string) {
       </label>
       <label>
         <span>模型</span>
-        <select :value="store.state.deepSeekSettings.model" @change="updateModel(($event.target as HTMLSelectElement).value)">
+        <select data-testid="deepseek-model" :value="store.state.deepSeekSettings.model" @change="updateModel(($event.target as HTMLSelectElement).value)">
           <option value="deepseek-v4-flash">deepseek-v4-flash</option>
           <option value="deepseek-v4-pro">deepseek-v4-pro</option>
         </select>

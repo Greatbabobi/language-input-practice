@@ -32,7 +32,9 @@ const navItems = ["今日训练", "待整理", "我的语料库", "Topic 管理"
             {{ student.displayName }}
           </option>
         </select>
-        <button class="top-pill button-like" type="button" @click="emit('openSettings')">DeepSeek 设置</button>
+        <button data-testid="open-settings" class="top-pill button-like" type="button" @click="emit('openSettings')">
+          DeepSeek 设置
+        </button>
         <button class="top-pill button-like" type="button">导入 / 导出</button>
         <button data-testid="reset-data" class="top-pill button-like" type="button" @click="emit('resetData')">
           重置数据
