@@ -339,6 +339,91 @@ button {
   border-style: dashed;
 }
 
+.topic-graph {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px;
+  border: 1px solid #d9dee8;
+  border-radius: 10px;
+  background: #f6f8fb;
+}
+
+.topic-node {
+  border: 2px solid #31394b;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #fff;
+}
+
+.selected-node {
+  border-color: #2f6f4e;
+  font-weight: 800;
+}
+
+.overlap-node {
+  border-style: dashed;
+  color: #687386;
+}
+
+.edge {
+  width: 42px;
+  height: 2px;
+  background: #31394b;
+}
+
+.dashed-edge {
+  background: repeating-linear-gradient(90deg, #7e8798 0 6px, transparent 6px 11px);
+}
+
+.matrix {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.matrix span {
+  border: 1px solid #cfd6e2;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #eef1f6;
+  font-size: 12px;
+}
+
+.matrix .alias {
+  border-style: dashed;
+  background: #fff;
+}
+
+.matrix .pending {
+  border-color: #c99b5b;
+  color: #7c4d08;
+  background: #fff8ec;
+}
+
+.inline-delete {
+  margin-left: 6px;
+  border: 0;
+  color: #7b3140;
+  background: transparent;
+  font-size: 12px;
+}
+
+.tag-editor {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.tag-editor input {
+  flex: 1;
+  border: 1px solid #cfd6e2;
+  border-radius: 8px;
+  padding: 9px;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
