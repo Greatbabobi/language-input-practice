@@ -39,8 +39,23 @@ function resetData() {
     @reset-data="resetData"
   >
     <DashboardPage v-if="currentPage === '今日训练'" :store="store" @start-practice="startPractice" />
-    <ReviewQueuePage v-else-if="currentPage === '待整理'" :store="store" />
+    <ReviewQueuePage v-else-if="currentPage === '待入库语料'" :store="store" />
     <CorpusLibraryPage v-else-if="currentPage === '我的语料库'" :store="store" />
+    <main v-else-if="currentPage === '我的单词库'" class="main-content page-grid">
+      <header class="page-header">
+        <h1>我的单词库</h1>
+        <p>从语料编辑和语料库中划词后，单词和词组会直接进入这里。</p>
+      </header>
+      <section class="editor-card">
+        <h2>已收录词组</h2>
+        <div class="tag-row">
+          <span>commuting stress</span>
+          <span>work-life balance</span>
+          <span>social adaptability</span>
+          <span>allocate resources to</span>
+        </div>
+      </section>
+    </main>
     <TopicManagerPage v-else-if="currentPage === 'Topic 管理'" :store="store" />
     <PracticeRecordsPage v-else-if="currentPage === '练习记录'" :store="store" />
     <main v-else class="main-content placeholder-page">

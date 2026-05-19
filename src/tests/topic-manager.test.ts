@@ -7,21 +7,25 @@ describe("topic manager", () => {
     localStorage.clear();
   });
 
-  it("renders solid primary relationships and dashed overlap relationships", async () => {
+  it("renders topic management as first-to-second-to-third level mind maps", async () => {
     const wrapper = mount(App);
-    await wrapper.get("button.nav-item:nth-of-type(4)").trigger("click");
-    expect(wrapper.text()).toContain("关系网络图");
-    expect(wrapper.find('[data-testid="primary-edge-work-mode"]').exists()).toBe(true);
-    expect(wrapper.find('[data-testid="overlap-edge-civil-life"]').classes()).toContain("dashed-edge");
+    await wrapper.get('[data-testid="nav-topic-manager"]').trigger("click");
+    expect(wrapper.text()).toContain("思维导图");
+    expect(wrapper.find('[data-testid="topic-mind-map-education"]').exists()).toBe(true);
+    expect(wrapper.find('[data-testid="mind-root-education"]').text()).toContain("教育");
+    expect(wrapper.find('[data-testid="mind-level2-learning-quality"]').classes()).toContain("mind-level2-node");
+    expect(wrapper.find('[data-testid="mind-level3-teamwork"]').classes()).toContain("mind-level3-node");
+    expect(wrapper.text()).toContain("调整");
+    expect(wrapper.text()).not.toContain("关系网络图");
   });
 
-  it("uses tag matrix with add and delete controls", async () => {
+  it("uses a consistent visual language for level two and level three titles", async () => {
     const wrapper = mount(App);
-    await wrapper.get("button.nav-item:nth-of-type(4)").trigger("click");
-    expect(wrapper.text()).toContain("标签矩阵");
-    expect(wrapper.text()).toContain("个人标签/别名");
-    expect(wrapper.text()).toContain("待审核");
-    expect(wrapper.text()).toContain("添加标签");
-    expect(wrapper.text()).toContain("删除");
+    await wrapper.get('[data-testid="nav-topic-manager"]').trigger("click");
+    expect(wrapper.findAll(".mind-level2-node").length).toBeGreaterThan(2);
+    expect(wrapper.findAll(".mind-level3-node").length).toBeGreaterThan(4);
+    expect(wrapper.text()).toContain("新增一级 topic");
+    expect(wrapper.text()).toContain("导入 / 导出");
+    expect(wrapper.text()).not.toContain("标签矩阵");
   });
 });

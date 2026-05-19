@@ -7,19 +7,30 @@ describe("practice records and daily goals", () => {
     localStorage.clear();
   });
 
-  it("renders practice record page with weak topic and wrong items", async () => {
+  it("renders practice records as a history page without goal or error-cause panels", async () => {
     const wrapper = mount(App);
-    await wrapper.get("button.nav-item:nth-of-type(5)").trigger("click");
+    await wrapper.get('[data-testid="nav-practice-records"]').trigger("click");
+
     expect(wrapper.text()).toContain("练习记录");
-    expect(wrapper.text()).toContain("线上办公");
+    expect(wrapper.text()).toContain("训练走势");
+    expect(wrapper.text()).toContain("记录列表");
+    expect(wrapper.text()).toContain("薄弱 topic");
     expect(wrapper.text()).toContain("commuting stress");
+    expect(wrapper.text()).not.toContain("错因");
+    expect(wrapper.text()).not.toContain("今日目标");
+    expect(wrapper.text()).not.toContain("本周目标");
+    expect(wrapper.text()).not.toContain("错题复练");
   });
 
-  it("updates daily goal minutes", async () => {
+  it("highlights a selected practice record without showing details underneath", async () => {
     const wrapper = mount(App);
-    await wrapper.get("button.nav-item:nth-of-type(5)").trigger("click");
-    await wrapper.get('[data-testid="goal-minutes"]').setValue("40");
-    await wrapper.get('[data-testid="save-goal"]').trigger("click");
-    expect(wrapper.text()).toContain("40 分钟");
+    await wrapper.get('[data-testid="nav-practice-records"]').trigger("click");
+
+    const rows = wrapper.findAll('[data-testid="practice-record-row"]');
+    expect(rows.length).toBeGreaterThan(0);
+    await rows[0].trigger("click");
+
+    expect(rows[0].classes()).toContain("active");
+    expect(wrapper.text()).not.toContain("最近一次详情");
   });
 });

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topic 管理思维网图方案</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #617087;
+      --line: #d8dee8;
+      --paper: #f3f6fa;
+      --card: #ffffff;
+      --green: #2f6f4e;
+      --green-soft: #eaf5ee;
+      --blue: #345f92;
+      --blue-soft: #eaf1fb;
+      --amber: #a66a1b;
+      --amber-soft: #fff5e7;
+      --violet: #5f4b8b;
+      --violet-soft: #f1edf9;
+      --dash: #8a95a8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    .hero p,
+    .intro p,
+    .option-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+    }
+
+    .sample-line {
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    .sample-dash {
+      display: inline-block;
+      width: 28px;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--dash) 0 6px, transparent 6px 11px);
+    }
+
+    .intro {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .principle {
+      border: 1px solid #e3e8f0;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fbfcfe;
+    }
+
+    .principle strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .options {
+      display: grid;
+      gap: 22px;
+    }
+
+    .option {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(23, 32, 51, .06);
+    }
+
+    .option-header {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfe;
+    }
+
+    .badge {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .option-header h2 {
+      margin: 0 0 5px;
+      font-size: 21px;
+    }
+
+    .tag {
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      padding: 7px 10px;
+      color: #334155;
+      font-size: 12px;
+      background: #fff;
+      white-space: nowrap;
+    }
+
+    .option-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, .85fr);
+      gap: 0;
+      min-height: 520px;
+    }
+
+    .canvas {
+      position: relative;
+      min-height: 520px;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(47, 111, 78, .07), transparent 28%),
+        radial-gradient(circle at 78% 74%, rgba(52, 95, 146, .07), transparent 30%),
+        linear-gradient(#f8fafc, #f3f6fa);
+      overflow: hidden;
+      border-right: 1px solid var(--line);
+    }
+
+    .side {
+      padding: 18px;
+      background: #fff;
+    }
+
+    .side h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+
+    .side ul {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 13px;
+    }
+
+    .node {
+      position: absolute;
+      min-width: 88px;
+      max-width: 148px;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 2px solid #94a3b8;
+      border-radius: 999px;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.25;
+      box-shadow: 0 10px 22px rgba(23, 32, 51, .08);
+      z-index: 2;
+    }
+
+    .level-1 {
+      min-width: 104px;
+      min-height: 52px;
+      border-color: var(--ink);
+      background: #fff;
+      font-size: 15px;
+    }
+
+    .level-2 {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #173b29;
+    }
+
+    .level-3 {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: #183457;
+    }
+
+    .selected {
+      border-color: #143625;
+      background: #2f6f4e;
+      color: #fff;
+      box-shadow: 0 16px 32px rgba(47, 111, 78, .25);
+    }
+
+    .overlap {
+      border-style: dashed;
+      border-color: var(--dash);
+      background: #fff;
+      color: #475569;
+    }
+
+    .weak {
+      box-shadow: 0 0 0 4px rgba(166, 106, 27, .14), 0 10px 22px rgba(23, 32, 51, .08);
+    }
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .solid {
+      stroke: var(--green);
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .dashed {
+      stroke: var(--dash);
+      stroke-width: 2.4;
+      stroke-dasharray: 7 8;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .faint {
+      stroke: #cbd5e1;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .toolbar {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 4;
+    }
+
+    .toolbar-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid #d8dee8;
+      backdrop-filter: blur(8px);
+    }
+
+    .tool {
+      padding: 6px 9px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .tool.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .detail-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fbfcfe;
+    }
+
+    .detail-card h4 {
+      margin: 0 0 8px;
+      font-size: 14px;
+    }
+
+    .path {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .path span {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: #eef2f7;
+      border: 1px solid #d8dee8;
+      padding: 5px 8px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .mini-stat {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-stat div {
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .mini-stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .button {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .button.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 5px 8px;
+      border: 1px solid #d8dee8;
+      background: #fff;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .notes {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .note {
+      border-left: 3px solid var(--green);
+      padding: 9px 10px;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .recommend {
+      border: 1px solid #b9dcc5;
+      background: #f0f8f3;
+    }
+
+    .option.recommend .badge {
+      background: var(--green);
+    }
+
+    .mini-tree {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      margin-bottom: 14px;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+
+    .tree-row.indent-1 {
+      padding-left: 18px;
+    }
+
+    .tree-row.indent-2 {
+      padding-left: 36px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--line);
+    }
+
+    .dot.green {
+      background: var(--green);
+    }
+
+    .dot.blue {
+      background: var(--blue);
+    }
+
+    .dot.amber {
+      background: var(--amber);
+    }
+
+    .footer-question {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid #c8dccf;
+      border-radius: 14px;
+      background: #f0f8f3;
+    }
+
+    .footer-question h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .footer-question p {
+      margin: 0;
+      color: #375142;
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>Topic 管理：从“关系卡片”升级为“思维网图”</h1>
+        <p>目标不是画一个好看的图，而是让 IELTS 大作文语料 topic 的主归属、层级链路和跨 topic 交叠一眼可见，并且后续能编辑、添加、删除。</p>
+      </div>
+      <div class="legend">
+        <span><i class="sample-line"></i> 主归属链路</span>
+        <span><i class="sample-dash"></i> 交叠关系</span>
+        <span>深色节点：当前聚焦</span>
+        <span>虚线节点：关联但非主归属</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="principle">
+        <strong>一级 topic 是独立宇宙</strong>
+        <p>教育、工作、政府、科技、民生等作为稳定大类，不轻易混在一起。</p>
+      </div>
+      <div class="principle">
+        <strong>二级开始允许轻交叠</strong>
+        <p>比如“学习品质”和“工作能力”有能力迁移关系，用虚线提示即可。</p>
+      </div>
+      <div class="principle">
+        <strong>三级大量交叠要清楚</strong>
+        <p>“线上办公”可以同时关联科技、民生、工作方式，但主链仍属于工作。</p>
+      </div>
+      <div class="principle">
+        <strong>编辑必须可控</strong>
+        <p>系统 topic 稳定，学生添加走标签/别名/待审核，不让体系被随意污染。</p>
+      </div>
+    </section>
+
+    <section class="options">
+      <article class="option">
+        <div class="option-header">
+          <div class="badge">A</div>
+          <div class="option-copy">
+            <h2>中心辐射式思维导图</h2>
+            <p>以当前选中的 topic 为中心，向左展示主归属链，向右展示交叠 topic。适合“查看单个 topic 的上下文”。</p>
+          </div>
+          <span class="tag">清晰、轻量、像脑图</span>
+        </div>
+        <div class="option-body">
+          <div class="canvas">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button class="tool active">聚焦：线上办公</button>
+                <button class="tool">显示 2 跳</button>
+                <button class="tool">只看薄弱</button>
+              </div>
+              <div class="toolbar-group">
+                <button class="tool">＋ Topic</button>
+                <button class="tool">＋ 标签</button>
+              </div>
+            </div>
+            <svg viewBox="0 0 900 520" preserveAspectRatio="none">
+              <path class="solid" d="M165 260 C245 260 255 260 330 260" />
+              <path class="solid" d="M330 260 C400 260 420 260 495 260" />
+              <path class="dashed" d="M495 260 C610 120 675 120 780 120" />
+              <path class="dashed" d="M495 260 C615 255 690 255 790 255" />
+              <path class="dashed" d="M495 260 C610 390 675 390 780 390" />
+              <path class="faint" d="M330 260 C395 155 445 150 520 142" />
+              <path class="faint" d="M330 260 C398 365 450 365 520 374" />
+            </svg>
+            <div class="node level-1" style="left: 70px; top: 235px;">工作</div>
+            <div class="node level-2" style="left: 285px; top: 235px;">工作方式</div>
+            <div class="node level-3 selected" style="left: 485px; top: 231px;">线上办公</div>
+            <div class="node level-2 overlap" style="left: 760px; top: 95px;">科技</div>
+            <div class="node level-1 overlap" style="left: 770px; top: 230px;">民生</div>
+            <div class="node level-2 overlap" style="left: 760px; top: 365px;">工作能力</div>
+            <div class="node level-2" style="left: 505px; top: 116px;">到岗办公</div>
+            <div class="node level-2" style="left: 505px; top: 350px;">弹性工作</div>
+          </div>
+          <aside class="side">
+            <h3>适合什么</h3>
+            <ul>
+              <li>用户点开某个 topic 后，快速理解它的主链和交叠。</li>
+              <li>适合当前原型升级，开发成本最低。</li>
+              <li>视觉上很像“思维导图”，学习成本低。</li>
+            </ul>
+            <div class="detail-card">
+              <h4>当前节点：线上办公</h4>
+              <div class="path"><span>工作</span><span>工作方式</span><span>线上办公</span></div>
+              <div class="chips"><span class="chip">远程办公</span><span class="chip">居家办公</span><span class="chip">通勤压力</span></div>
+              <div class="mini-stat">
+                <div><strong>18</strong><span>关联语料</span></div>
+                <div><strong>3</strong><span>交叠 topic</span></div>
+              </div>
+            </div>
+            <div class="notes">
+              <div class="note">缺点：如果要同时看“所有关系链”，这个方案会偏局部，需要不断切换聚焦节点。</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="option">
+        <div class="option-header">
+          <div class="badge">B</div>
+          <div class="option-copy">
+            <h2>全域 Topic 星图</h2>
+            <p>把所有一级 topic 当作星系中心，二级和三级围绕展开，跨类关系用虚线弧线连接。适合看“完整 topic 宇宙”。</p>
+          </div>
+          <span class="tag">全貌强、很震撼、编辑较难</span>
+        </div>
+        <div class="option-body">
+          <div class="canvas">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button class="tool active">全局视图</button>
+                <button class="tool">按语料数量</button>
+                <button class="tool">按薄弱程度</button>
+              </div>
+              <div class="toolbar-group">
+                <button class="tool">缩放</button>
+                <button class="tool">整理布局</button>
+              </div>
+            </div>
+            <svg viewBox="0 0 900 520" preserveAspectRatio="none">
+              <path class="solid" d="M185 165 C250 145 280 155 335 188" />
+              <path class="solid" d="M335 188 C395 220 420 228 475 245" />
+              <path class="solid" d="M680 155 C625 165 590 180 535 210" />
+              <path class="solid" d="M685 360 C620 340 585 315 535 280" />
+              <path class="solid" d="M190 360 C255 350 290 323 335 290" />
+              <path class="dashed" d="M475 245 C560 115 625 95 710 112" />
+              <path class="dashed" d="M475 245 C585 250 665 260 760 255" />
+              <path class="dashed" d="M380 290 C510 380 605 400 720 374" />
+              <path class="dashed" d="M335 188 C455 118 570 112 680 155" />
+              <path class="faint" d="M185 165 C210 90 270 75 330 92" />
+              <path class="faint" d="M190 360 C260 425 335 420 405 390" />
+            </svg>
+            <div class="node level-1" style="left: 120px; top: 135px;">工作</div>
+            <div class="node level-2" style="left: 315px; top: 165px;">工作方式</div>
+            <div class="node level-3 selected weak" style="left: 465px; top: 224px;">线上办公</div>
+            <div class="node level-2" style="left: 325px; top: 270px;">工作能力</div>
+            <div class="node level-1" style="left: 115px; top: 335px;">教育</div>
+            <div class="node level-2" style="left: 675px; top: 128px;">科技</div>
+            <div class="node level-1" style="left: 754px; top: 230px;">民生</div>
+            <div class="node level-1" style="left: 680px; top: 338px;">不同人群</div>
+            <div class="node level-2" style="left: 300px; top: 66px;">工作地点</div>
+            <div class="node level-3 overlap" style="left: 390px; top: 365px;">团队协作</div>
+            <div class="node level-1" style="left: 615px; top: 435px;">政府</div>
+          </div>
+          <aside class="side">
+            <h3>适合什么</h3>
+            <ul>
+              <li>第一次搭建完整 topic 库，检查哪里缺、哪里交叠过密。</li>
+              <li>老师或管理员视角很有价值，能看到全局结构。</li>
+              <li>以后可以加入搜索、缩放、筛选、拖拽整理。</li>
+            </ul>
+            <div class="detail-card">
+              <h4>全局密度提示</h4>
+              <div class="mini-stat">
+                <div><strong>11</strong><span>当前 topic</span></div>
+                <div><strong>8</strong><span>交叠链路</span></div>
+                <div><strong>3</strong><span>薄弱节点</span></div>
+                <div><strong>2</strong><span>待审核标签</span></div>
+              </div>
+            </div>
+            <div class="notes">
+              <div class="note">缺点：节点一多会乱，需要专门的布局算法和缩放交互，否则“看起来高级但不好用”。</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <article class="option recommend">
+        <div class="option-header">
+          <div class="badge">C</div>
+          <div class="option-copy">
+            <h2>全局思维网图 + 聚焦编辑面板</h2>
+            <p>左侧保留可控的 topic 目录，中央是可缩放关系网图，右侧是当前节点编辑和 AI 建议。既能看所有关系链，也能实际管理。</p>
+          </div>
+          <span class="tag">推荐：专业、可扩展、适合产品化</span>
+        </div>
+        <div class="option-body">
+          <div class="canvas">
+            <div class="toolbar">
+              <div class="toolbar-group">
+                <button class="tool active">全部</button>
+                <button class="tool">主链</button>
+                <button class="tool">交叠</button>
+                <button class="tool">薄弱</button>
+              </div>
+              <div class="toolbar-group">
+                <button class="tool">搜索 topic</button>
+                <button class="tool">＋ 添加</button>
+              </div>
+            </div>
+            <div class="mini-tree" style="position:absolute; left:14px; top:72px; width:190px; z-index:4;">
+              <div class="tree-row"><span class="dot green"></span><strong>工作</strong></div>
+              <div class="tree-row indent-1"><span class="dot green"></span>工作方式</div>
+              <div class="tree-row indent-2"><span class="dot blue"></span>线上办公</div>
+              <div class="tree-row indent-1"><span class="dot"></span>工作能力</div>
+              <div class="tree-row"><span class="dot"></span><strong>教育</strong></div>
+              <div class="tree-row"><span class="dot amber"></span><strong>民生</strong></div>
+            </div>
+            <svg viewBox="0 0 900 520" preserveAspectRatio="none">
+              <path class="solid" d="M270 250 C345 225 385 220 455 235" />
+              <path class="solid" d="M455 235 C520 250 545 270 610 300" />
+              <path class="solid" d="M275 355 C365 342 430 328 535 310" />
+              <path class="solid" d="M275 150 C355 165 405 190 455 235" />
+              <path class="dashed" d="M610 300 C675 175 720 135 795 130" />
+              <path class="dashed" d="M610 300 C705 290 735 282 802 260" />
+              <path class="dashed" d="M535 310 C610 382 680 405 780 386" />
+              <path class="dashed" d="M455 235 C545 145 625 116 720 100" />
+              <path class="faint" d="M455 235 C510 182 560 162 620 148" />
+              <path class="faint" d="M455 235 C505 370 580 415 690 430" />
+            </svg>
+            <div class="node level-1" style="left: 238px; top: 224px;">工作</div>
+            <div class="node level-2" style="left: 435px; top: 210px;">工作方式</div>
+            <div class="node level-3 selected weak" style="left: 590px; top: 279px;">线上办公</div>
+            <div class="node level-1" style="left: 230px; top: 330px;">教育</div>
+            <div class="node level-2" style="left: 520px; top: 286px;">工作能力</div>
+            <div class="node level-1" style="left: 230px; top: 124px;">政府</div>
+            <div class="node level-2 overlap" style="left: 770px; top: 105px;">科技</div>
+            <div class="node level-1 overlap" style="left: 782px; top: 236px;">民生</div>
+            <div class="node level-1 overlap" style="left: 760px; top: 363px;">不同人群</div>
+            <div class="node level-3" style="left: 695px; top: 410px;">团队协作</div>
+            <div class="node level-2" style="left: 690px; top: 76px;">AI 与自动化</div>
+          </div>
+          <aside class="side">
+            <h3>右侧编辑面板</h3>
+            <div class="detail-card">
+              <h4>线上办公</h4>
+              <div class="path"><span>工作</span><span>工作方式</span><span>线上办公</span></div>
+              <p style="margin:0;color:#617087;line-height:1.6;font-size:13px;">主链保持实线；科技、民生、不同人群作为交叠关系以虚线呈现。点击任何节点，右侧面板切换为该节点详情。</p>
+              <div class="chips"><span class="chip">远程办公</span><span class="chip">弹性安排</span><span class="chip">通勤压力</span><span class="chip">自律</span></div>
+              <div class="actions">
+                <button class="button primary">添加子 topic</button>
+                <button class="button">添加交叠</button>
+                <button class="button">删除/归档</button>
+              </div>
+            </div>
+            <div class="detail-card">
+              <h4>AI 可辅助什么</h4>
+              <ul>
+                <li>根据语料推荐主 topic 和交叠 topic。</li>
+                <li>发现“孤立 topic”或“交叠过密 topic”。</li>
+                <li>建议把学生手动标签合并为已有系统 topic。</li>
+              </ul>
+            </div>
+            <div class="notes">
+              <div class="note">推荐原因：它不是纯展示图，而是一个可以管理的 Topic 工作台。未来 topic 数量变多后，也能靠左侧目录和筛选避免画面失控。</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section class="footer-question">
+      <h2>我的建议</h2>
+      <p>如果你要的是“所有关系链都呈现出来”，我建议用 C 做正式版本：中央全局思维网图负责看关系，左侧目录负责快速定位，右侧面板负责编辑和 AI 建议。A 可以作为点击单个 topic 后的局部聚焦模式；B 更像管理员全局巡检视图，不适合作为唯一入口。</p>
+    </section>
+  </main>
+</body>
+</html>

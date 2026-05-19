@@ -32,7 +32,7 @@ describe("dashboard", () => {
 
   it("shows right rail review queue and daily goal progress", () => {
     const wrapper = mount(App);
-    expect(wrapper.text()).toContain("待整理");
+    expect(wrapper.text()).toContain("待入库语料");
     expect(wrapper.text()).toContain("今日目标");
     expect(wrapper.text()).toContain("可自行设置");
   });

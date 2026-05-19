@@ -1,68 +1,57 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
 import type { AppStore } from "../composables/useAppStore";
+import { topicMindCatalog } from "../domain/topicCatalog";
 
-const props = defineProps<{ store: AppStore }>();
-const selectedTopicId = ref("remote-work");
-const manualTagInput = ref("");
-const manualTags = ref(["高频表达", "论证可迁移", "个人标签/别名", "待审核"]);
-
-const selectedTopic = computed(() => props.store.state.topics.find((topic) => topic.id === selectedTopicId.value));
-const parentTopic = computed(() => props.store.state.topics.find((topic) => topic.id === selectedTopic.value?.parentId));
-const overlapTopics = computed(() => props.store.state.topics.filter((topic) => selectedTopic.value?.overlapTopicIds.includes(topic.id)));
-
-function addManualTag() {
-  const value = manualTagInput.value.trim();
-  if (!value || manualTags.value.includes(value)) return;
-  manualTags.value.push(value);
-  manualTagInput.value = "";
-}
-
-function removeManualTag(tag: string) {
-  manualTags.value = manualTags.value.filter((item) => item !== tag);
-}
+defineProps<{ store: AppStore }>();
 </script>
 
 <template>
-  <main class="main-content page-grid">
-    <header class="page-header">
-      <h1>Topic 管理</h1>
-      <p>单个 topic 查看/编辑使用关系网络图；手动添加 topic/标签使用标签矩阵。</p>
-      <select v-model="selectedTopicId">
-        <option v-for="topic in store.state.topics" :key="topic.id" :value="topic.id">
-          {{ topic.primaryPath.join(" / ") }}
-        </option>
-      </select>
+  <main class="main-content topic-manager-page">
+    <header class="topic-manager-header">
+      <div>
+        <h1>Topic 管理</h1>
+        <p>按一级 topic 维护二级、三级标题结构。</p>
+      </div>
+      <nav class="view-tabs" aria-label="topic 管理工具">
+        <button class="active" type="button">思维导图</button>
+        <button type="button">新增一级 topic</button>
+        <button type="button">导入 / 导出</button>
+      </nav>
     </header>
 
-    <section class="editor-card">
-      <h2>关系网络图</h2>
-      <div class="topic-graph">
-        <div v-if="parentTopic" class="topic-node primary-node">{{ parentTopic.label }}</div>
-        <div class="edge primary-edge" data-testid="primary-edge-work-mode" />
-        <div class="topic-node selected-node">{{ selectedTopic?.label }}</div>
-        <template v-for="topic in overlapTopics" :key="topic.id">
-          <div class="edge dashed-edge" :data-testid="`overlap-edge-${topic.id}`" />
-          <div class="topic-node overlap-node">{{ topic.label }}</div>
-        </template>
-      </div>
-      <p class="muted">实线表示主归属，虚线表示交叠关系。</p>
-    </section>
+    <section
+      v-for="root in topicMindCatalog"
+      :key="root.id"
+      class="topic-mind-card"
+      :data-testid="`topic-mind-map-${root.id}`"
+    >
+      <header>
+        <h2>{{ root.label }}</h2>
+        <button class="secondary-btn" type="button">调整</button>
+      </header>
 
-    <section class="editor-card">
-      <h2>标签矩阵</h2>
-      <div class="matrix">
-        <span v-for="topic in store.state.topics" :key="topic.id" :class="{ pending: topic.status === 'pending-review' }">
-          {{ topic.label }}
-        </span>
-        <span v-for="tag in manualTags" :key="tag" class="alias">
-          {{ tag }}
-          <button type="button" class="inline-delete" @click="removeManualTag(tag)">删除</button>
-        </span>
-      </div>
-      <div class="tag-editor">
-        <input v-model="manualTagInput" placeholder="添加个人标签或别名" />
-        <button class="primary-btn" type="button" @click="addManualTag">添加标签</button>
+      <div class="mind-map-row">
+        <div class="mind-root-node" :data-testid="`mind-root-${root.id}`">{{ root.label }}</div>
+
+        <div class="mind-branch-stack">
+          <div v-for="branch in root.branches" :key="branch.id" class="mind-branch-row">
+            <div class="mind-level2-node" :data-testid="`mind-level2-${branch.id}`">
+              {{ branch.label }}
+              <span v-if="branch.overlap">交叠：{{ branch.overlap }}</span>
+            </div>
+            <div class="mind-level3-list">
+              <div
+                v-for="child in branch.children"
+                :key="child.id"
+                class="mind-level3-node"
+                :data-testid="`mind-level3-${child.id}`"
+              >
+                {{ child.label }}
+                <span v-if="child.overlap">交叠：{{ child.overlap }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

@@ -7,7 +7,7 @@ defineProps<{ store: AppStore }>();
 <template>
   <aside class="right-rail sticky-rail" data-testid="right-rail">
     <div class="section-heading">
-      <h2>待整理</h2>
+      <h2>待入库语料</h2>
       <span>{{ store.queueForCurrentStudent.value.length }} 条</span>
     </div>
     <div class="rail-card review-scroll-card" data-testid="review-queue-card">
@@ -16,7 +16,7 @@ defineProps<{ store: AppStore }>();
           <span>{{ item.source === "essay-ai" ? "作文批改后 AI 抓取" : item.source === "upload" ? "用户上传" : "按 topic 手动输入" }}</span>
           <p>{{ item.englishDraft }}</p>
         </article>
-        <p v-if="store.queueForCurrentStudent.value.length === 0" class="muted">当前没有待整理语料。</p>
+        <p v-if="store.queueForCurrentStudent.value.length === 0" class="muted">当前没有待入库语料。</p>
       </div>
     </div>
 
