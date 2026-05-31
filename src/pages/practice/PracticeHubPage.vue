@@ -17,7 +17,7 @@ const variant = ref<CorpusReviewVariant | "">("");
 <template>
   <main class="main-content page-grid compact-density practice-shell">
     <button data-testid="back-dashboard" class="secondary-btn back-button" type="button" @click="emit('back')">返回今日训练</button>
-    <CorpusReviewSetup v-if="mode === 'corpus-review' && !variant" @select="variant = $event" />
+    <CorpusReviewSetup v-if="mode === 'corpus-review' && !variant" :store="store" @select="variant = $event" />
     <TimedClozePractice v-else-if="mode === 'corpus-review' && variant === 'timed-cloze'" :store="store" />
     <TimedTypingPractice v-else-if="mode === 'corpus-review' && variant === 'timed-typing'" :store="store" />
     <ZhToEnPractice v-else-if="mode === 'zh-to-en'" :store="store" />

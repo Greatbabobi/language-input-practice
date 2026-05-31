@@ -31,10 +31,34 @@ describe("domain seed and selectors", () => {
     expect(modes.some((mode) => mode.label.includes("英译中"))).toBe(false);
   });
 
-  it("selects the weak topic from low mastery and recent errors", () => {
+  it("selects the weak topic from practice accuracy under 60 percent", () => {
     const state = createInitialAppState();
     const weakTopic = selectWeakTopic(state, "student-peter");
     expect(weakTopic?.label).toBe("线上办公");
     expect(weakTopic?.path).toEqual(["工作", "工作方式", "线上办公"]);
+    expect(weakTopic?.reason).toContain("正确率低于 60%");
+  });
+
+  it("treats unpracticed corpus topics as weak and ignores corpus mastery alone", () => {
+    const state = createInitialAppState();
+    state.practiceSessions = [
+      {
+        id: "session-remote-work-high",
+        userId: "student-peter",
+        mode: "timed-cloze",
+        topicId: "remote-work",
+        corpusCardIds: ["card-remote-work-1"],
+        durationSeconds: 360,
+        accuracy: 0.92,
+        wrongItems: [],
+        aiFeedback: "线上办公本轮表现稳定。",
+        createdAt: "2026-05-19T00:00:00.000Z"
+      }
+    ];
+
+    const weakTopic = selectWeakTopic(state, "student-peter");
+    expect(weakTopic?.label).toBe("团队协作");
+    expect(weakTopic?.path).toEqual(["教育", "学习品质", "团队协作"]);
+    expect(weakTopic?.reason).toContain("尚未练习");
   });
 });

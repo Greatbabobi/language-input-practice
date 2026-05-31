@@ -33,7 +33,7 @@ export function getTopicById(state: AppState, topicId: string): TopicNode | unde
 
 export function getTrainingModes(): TrainingMode[] {
   return [
-    { id: "corpus-review", label: "语料库复习", description: "进入后选择计时填空或计时打字。" },
+    { id: "corpus-review", label: "语料库复习", description: "进入后选择计时填空或计时默写。" },
     { id: "zh-to-en", label: "中译英输出", description: "从中文论点或释义还原英文表达。" },
     { id: "rewrite", label: "改写训练", description: "围绕同一语料训练句式迁移。" },
     { id: "collocation", label: "搭配测试", description: "训练 collocation 和学术表达搭配。" }
@@ -42,20 +42,37 @@ export function getTrainingModes(): TrainingMode[] {
 
 export function selectWeakTopic(state: AppState, userId: UserId = state.currentUserId): WeakTopic | undefined {
   const cards = getCorpusForStudent(state, userId);
-  const scores = new Map<string, number>();
-
-  for (const card of cards) {
-    const masteryPenalty = Math.max(0, 100 - card.mastery);
-    scores.set(card.primaryTopicId, (scores.get(card.primaryTopicId) ?? 0) + masteryPenalty);
-  }
+  const topicIds = new Set(cards.map((card) => card.primaryTopicId));
+  const sessionsByTopic = new Map<string, typeof state.practiceSessions>();
 
   for (const session of state.practiceSessions.filter((item) => item.userId === userId)) {
-    const errorPenalty = Math.round((1 - session.accuracy) * 100) + session.wrongItems.length * 10;
-    scores.set(session.topicId, (scores.get(session.topicId) ?? 0) + errorPenalty);
+    topicIds.add(session.topicId);
+    sessionsByTopic.set(session.topicId, [...(sessionsByTopic.get(session.topicId) ?? []), session]);
   }
 
-  const [topicId] = [...scores.entries()].sort((a, b) => b[1] - a[1])[0] ?? [];
-  if (!topicId) return undefined;
+  const candidates = [...topicIds].flatMap((topicId) => {
+    const sessions = sessionsByTopic.get(topicId) ?? [];
+    if (sessions.length === 0) {
+      return [{ topicId, priority: 1, score: 0, reason: "尚未练习，默认判定为薄弱 topic" }];
+    }
+
+    const averageAccuracy = sessions.reduce((total, session) => total + session.accuracy, 0) / sessions.length;
+    if (averageAccuracy >= 0.6) return [];
+
+    return [
+      {
+        topicId,
+        priority: 2,
+        score: 1 - averageAccuracy,
+        reason: `练习正确率低于 60%（当前 ${Math.round(averageAccuracy * 100)}%）`
+      }
+    ];
+  });
+
+  const selected = candidates.sort((a, b) => b.priority - a.priority || b.score - a.score)[0];
+  if (!selected) return undefined;
+
+  const topicId = selected.topicId;
   const topic = getTopicById(state, topicId);
   if (!topic) return undefined;
 
@@ -63,6 +80,6 @@ export function selectWeakTopic(state: AppState, userId: UserId = state.currentU
     id: topic.id,
     label: topic.label,
     path: topic.primaryPath,
-    reason: "根据低熟练度语料和近期错题推导"
+    reason: selected.reason
   };
 }
