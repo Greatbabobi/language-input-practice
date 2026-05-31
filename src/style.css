@@ -2467,8 +2467,7 @@ button {
   box-shadow: 0 0 12px rgba(85, 215, 210, .2);
 }
 
-.branch-network-child:only-child,
-.branch-network-child:nth-child(odd):last-child {
+.branch-network-child:only-child {
   grid-column: 1 / -1;
   justify-self: center;
   width: min(48%, 160px);

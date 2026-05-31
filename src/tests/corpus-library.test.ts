@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import { afterEach, beforeEach, vi } from "vitest";
 import App from "../App.vue";
+import stylesheet from "../style.css?raw";
 
 describe("corpus library", () => {
   beforeEach(() => {
@@ -67,5 +68,10 @@ describe("corpus library", () => {
     expect(wrapper.find('[data-testid="active-topic-environment"]').classes()).not.toContain("is-handoff-transition");
     expect(wrapper.find('[data-testid="handoff-topic-environment"]').exists()).toBe(false);
     expect(wrapper.find('[data-testid="incoming-topic-work"]').exists()).toBe(false);
+  });
+
+  it("keeps the third level-three topic in the left column instead of centering odd leftovers", () => {
+    expect(stylesheet).not.toContain(".branch-network-child:nth-child(odd):last-child");
+    expect(stylesheet).toContain(".branch-network-child:only-child");
   });
 });
